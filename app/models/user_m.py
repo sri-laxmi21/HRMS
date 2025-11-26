@@ -45,3 +45,4 @@ class User(Base):
 
     # ✅ Correct UserShift relationship (keep only one)
     user_shifts = relationship("UserShift", back_populates="user", cascade="all, delete-orphan")
+    created_shifts = relationship("Shift", back_populates="created_manager")

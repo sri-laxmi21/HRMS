@@ -17,7 +17,8 @@ class Attendance(Base):
     total_worked_minutes = Column(Integer, nullable=True)
     status = Column(String(20), nullable=False, default="Pending")  # Full Day / Half Day / Absent
 
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    created_at = Column(DateTime, server_default=func.now(), nullable=False)
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(),server_onupdate=func.now(), nullable=False)
 
     # Relationships
     user = relationship("User", back_populates="attendances")

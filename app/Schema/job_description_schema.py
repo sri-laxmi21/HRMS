@@ -2,21 +2,21 @@ from pydantic import BaseModel
 from datetime import datetime
 from typing import Optional
 
-class JobRoleBase(BaseModel):
+class JobDescriptionBase(BaseModel):
     title: str
     description: Optional[str] = None
     required_skills: Optional[str] = None
 
-class JobRoleCreate(JobRoleBase):
+class JobDescriptionCreate(JobDescriptionBase):
     pass
 
-class JobRoleUpdate(JobRoleBase):
+class JobDescriptionUpdate(JobDescriptionBase):
     pass
 
-class JobRoleOut(JobRoleBase):
+class JobDescriptionOut(JobDescriptionBase):
     id: int
-    created_at: Optional[datetime] = None  # <-- make optional
+    created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
 
     class Config:
-        orm_mode = True  # Required for from_orm()
+        orm_mode = True

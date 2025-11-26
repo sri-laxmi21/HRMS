@@ -3,32 +3,14 @@ from typing import Optional, List
 from datetime import date
 
 
-# ---------------- JobRole ----------------
-class JobRoleOut(BaseModel):
-    id: int
-    title: str
-    description: Optional[str]
-    required_skills: Optional[str]
-
-    class Config:
-        from_attributes = True
-
-
-# ---------------- Workflow ----------------
-class WorkflowOut(BaseModel):
-    id: int
-    approval_status: str
-
-    class Config:
-        from_attributes = True
-
-
-# ---------------- Candidate ----------------
+# ---------------- Candidate Output ----------------
 class CandidateOut(BaseModel):
     id: int
     first_name: str
     last_name: str
     email: str
+    phone_number: str
+    applied_date: date
     status: str
 
     class Config:
@@ -46,12 +28,12 @@ class JobPostingBase(BaseModel):
     closing_date: Optional[date]
 
 
-# ---------------- Create ----------------
+# ---------------- Create Schema ----------------
 class JobPostingCreate(JobPostingBase):
     pass
 
 
-# ---------------- Update ----------------
+# ---------------- Update Schema ----------------
 class JobPostingUpdate(BaseModel):
     job_role_id: Optional[int]
     number_of_positions: Optional[int]
@@ -60,15 +42,15 @@ class JobPostingUpdate(BaseModel):
     salary: Optional[int]
     posting_date: Optional[date]
     closing_date: Optional[date]
+    approval_status: Optional[str]
 
 
 # ---------------- Output ----------------
 class JobPostingOut(JobPostingBase):
     id: int
     created_by_id: int
+    approval_status: str
 
-    jobrole: Optional[JobRoleOut]
-    workflow: Optional[WorkflowOut]
     candidates: Optional[List[CandidateOut]]
 
     class Config:

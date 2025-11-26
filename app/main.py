@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from LMS.app.routes import job_description_routes
 from app.routes import auth_routes, course_routes, progress_routes, enrollment_routes, role_routes
 from app.routes.admin_dashboard import user_routes
 from app.routes import video_routes, quiz_checkpoint_routes, quiz_history_routes, branch_routes, organization_routes
@@ -10,7 +11,7 @@ from app.models import job_posting_m, jobrole_m, workflow_m, candidate_m, candid
 from app.seeders.role_seeder import seed_roles
 from app.routes import shift_routes,department_routes
 from app.routes import leavemaster_routes, salary_structure_routes, payroll_routes, payroll_attendance_routes, user_shifts_routes, shift_change_request_routes
-from app.routes import job_posting_routes, jobrole_routes, workflow_routes, candidate_routes, candidates_documents_routes
+from app.routes import job_posting_routes, workflow_routes, candidate_routes, candidates_documents_routes
 
  
 app = FastAPI()
@@ -38,7 +39,7 @@ app.include_router(attendance_routes.router)
 app.include_router(department_routes.router)
 
 app.include_router(job_posting_routes.router)
-app.include_router(jobrole_routes.router)
+app.include_router(job_description_routes.router)
 app.include_router(workflow_routes.router)
 app.include_router(candidate_routes.router)
 app.include_router(candidates_documents_routes.router)

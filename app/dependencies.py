@@ -45,3 +45,12 @@ def require_user(user: User = Depends(get_current_user)) -> User:
             detail="User access required"
         )
     return user
+
+
+def require_manager(current_user: User = Depends(get_current_user)):
+    if current_user.role.name != "manager":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only managers are allowed to perform this action"
+        )
+    return current_user

@@ -60,7 +60,8 @@ def delete_notification(note_id: int, db: Session = Depends(get_db)):
     note = db.query(Notification).filter(Notification.id == note_id).first()
 
     if not note:
-        raise HTTPException(404, "Notification not found")
+        raise HTTPException(status_code=404, detail="Notification not found")
+
 
     db.delete(note)
     db.commit()

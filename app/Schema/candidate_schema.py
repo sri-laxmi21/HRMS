@@ -2,10 +2,8 @@ from pydantic import BaseModel, EmailStr
 from datetime import date
 from typing import Optional
 
-
 # -------------------- BASE --------------------
 class CandidateBase(BaseModel):
-    workflow_id: int
     job_posting_id: int
     first_name: str
     last_name: str
